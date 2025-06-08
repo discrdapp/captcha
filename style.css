@@ -1,0 +1,279 @@
+* {
+	--checkbox-color: #c4c4c4;
+	--color: #525051;
+	--bg-color: #f9f9f9;
+	--blue: #5094e4;
+	--gray: #a5acb6;
+	--check-green: #009e55;
+
+	font-family: Roboto, helvetica, arial, sans-serif;
+}
+
+body {
+	height: 2000px;
+}
+
+.captcha {
+	display: flex;
+	position: relative;
+}
+
+.main-captcha {
+	background-color: var(--bg-color);
+	display: flex;
+	width: 300px;
+	height: 60px;
+	border: 1px var(--gray) solid;
+	border-radius: 5px;
+	padding: 10px;
+}
+
+.checkbox {
+	display: flex;
+	align-items: center;
+}
+
+.checkbox input {
+	width: 25px;
+	height: 25px;
+}
+
+.text {
+	flex: 1;
+	display: flex;
+	align-items: center;
+	margin-left: 10px;
+}
+
+.right-side {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+}
+
+.right-side img {
+	height: 80%;
+}
+
+.privacy {
+	font-size: 8px;
+	width: 100%;
+}
+
+.privacy a {
+    color: #555;
+    text-decoration: none;
+}
+
+.privacy span {
+    color: #555;
+}
+
+.leftArrow {
+	border-color: transparent #feffff transparent transparent;
+	border-width: 15px;
+	border-style: solid;
+	position: absolute;
+	left: -30px;
+	top: 0;
+	z-index: 2;
+}
+
+.leftArrow2 {
+	border-color: transparent var(--gray) transparent transparent;
+	border-width: 16px;
+	border-style: solid;
+	position: absolute;
+	left: -32px;
+	margin-top: -1px;
+	top: 0;
+	z-index: 1;
+}
+
+.images-captcha {
+	display: flex;
+	flex-direction: column;
+	position: absolute;
+	left: 60px;
+	background-color: #feffff;
+	border: 1px var(--gray) solid;
+	width: 400px;
+	min-width: 400px;
+	opacity: 0;
+	transition: opacity 1s ease-in-out;
+}
+
+.images-captcha-main {
+	padding: 10px;
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+
+.header {
+	background-color: var(--blue);
+	color: var(--bg-color);
+	padding: 30px;
+}
+
+.smallerTxt {
+	font-size: 15px;
+}
+
+.bigTxt {
+	font-size: 40px;
+	font-weight: bold;
+}
+
+.smallTxt {
+	font-size: 17px;
+}
+
+.images {
+	display: grid;
+	grid-template-columns: auto auto auto auto;
+	gap: 2px;
+}
+
+.canvasWrapper {
+	display: flex;
+}
+
+.images .canvasWrapper {
+	cursor: pointer;
+	transition: transform 0.1s ease;
+}
+
+.images .canvasWrapper.selected {
+	transform: scale(0.8);
+	position: relative;
+}
+
+.images .canvasWrapper.selected::before {
+	background-image: url('img/check.png');
+	background-size: cover;
+	width: 32px;
+	height: 32px;
+	position: absolute;
+	left: -20px;
+	top: -20px;
+	content: '';
+	display: block;
+}
+
+.footer {
+	display: flex;
+	border-top: 1px var(--gray) solid;
+	padding: 10px;
+	justify-content: space-between;
+}
+
+.footer .img img {
+	width: 20px;
+	height: auto;
+	padding: 10px;
+	cursor: pointer;
+}
+
+.imgButton {
+	background-color: var(--blue);
+	padding: 10px 35px;
+	border-radius: 3px;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	color: var(--bg-color);
+	font-size: 15px;
+	font-weight: bold;
+	cursor: pointer;
+	transition: transform 0.1s ease;
+	user-select: none;
+}
+
+.imgButton:active {
+	transform: scale(0.9);
+}
+
+.hidden {
+	display: none;
+}
+
+svg {
+	width: 2em;
+	transform-origin: center;
+	animation: rotate4 2s linear infinite;
+}
+
+circle {
+	fill: none;
+	stroke: hsl(214, 97%, 59%);
+	stroke-width: 5;
+	stroke-dasharray: 1, 200;
+	stroke-dashoffset: 0;
+	stroke-linecap: round;
+	animation: dash4 1.5s ease-in-out infinite;
+}
+
+@keyframes rotate4 {
+	100% {
+		transform: rotate(360deg);
+	}
+}
+
+@keyframes dash4 {
+	0% {
+		stroke-dasharray: 1, 200;
+		stroke-dashoffset: 0;
+	}
+
+	50% {
+		stroke-dasharray: 90, 200;
+		stroke-dashoffset: -35px;
+	}
+
+	100% {
+		stroke-dashoffset: -125px;
+	}
+}
+
+.checkmark {
+	width: 32px;
+	height: 32px;
+	border-radius: 50%;
+	display: block;
+	stroke-width: 3;
+	stroke: var(--check-green);
+	stroke-miterlimit: 10;
+	animation: scale 0.3s ease-in-out 0.9s both;
+}
+
+.checkmark__check {
+	transform-origin: 50% 50%;
+	stroke-dasharray: 48;
+	stroke-dashoffset: 48;
+	animation: stroke 0.3s cubic-bezier(0.65, 0, 0.45, 1) 0.2s forwards;
+}
+
+@keyframes stroke {
+	100% {
+		stroke-dashoffset: 0;
+	}
+}
+@keyframes scale {
+	0%,
+	100% {
+		transform: none;
+	}
+	50% {
+		transform: scale3d(1, 1, 1);
+	}
+}
+
+.wrong {
+	color: #d93025;
+	font-size: 14px;
+	padding: 7px 0;
+	text-align: center;
+	width: 100%;
+}

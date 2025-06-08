@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>captcha</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="shortcut icon" href="img/captcha.png" type="image/png">
+</head>
+
+<body>
+    <div style="height: 500px;"></div>
+    <div class="captcha">
+        <div class="main-captcha" id="captchaContainer">
+            <div class="checkbox">
+                <input type="checkbox" name="" id="captcha" class="checkbox">
+                <div id="loading" class="hidden">
+                    <svg viewBox="25 25 50 50">
+                        <circle r="20" cy="50" cx="50"></circle>
+                    </svg>
+                </div>
+                <div id="done" class="hidden">
+                    <svg class="checkmark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 52">
+                        <g transform="scale(1.5) translate(-5, -10)">
+                            <path class="checkmark__check" fill="none" stroke-width="4"
+                                d="M14.1 27.2l7.1 7.2 16.7-16.8" />
+                        </g>
+                    </svg>
+                </div>
+            </div>
+
+            <div class="text">Nie jestem robotem</div>
+            <div class="right-side">
+                <img src="img/captcha.png" alt="reCaptcha">
+                <div class="privacy"><a href="https://www.google.com/intl/pl/policies/privacy/"
+                        target="_blank">Prywatność</a> 
+                        <span>-</span>
+                        <a href="https://www.google.com/intl/pl/policies/terms/"
+                        target="_blank">Warunki</a></div>
+            </div>
+        </div>
+
+        <div class="images-captcha hidden" id="images-captcha">
+            <div class="leftArrow" id="b1"></div>
+            <div class="leftArrow2" id="b2"></div>
+            <div class="images-captcha-main">
+                <div class="header">
+                    <div class="smallerTxt" id="txt1"></div>
+                    <div class="bigTxt" id="txt2"></div>
+                    <div class="smallTxt">jeśli nie ma, to chuj</div>
+                </div>
+                <div class="images" id="images">
+                </div>
+            </div>
+            <div class="wrong hidden" id="wrong"></div>
+            <div class="footer">
+                <div class="img">
+                    <img src="img/strzalka.png" alt="strzalka">
+                    <img src="img/sluchawy.png" alt="sluchawy">
+                    <img src="img/info.png" alt="info">
+                </div>
+                <div class="imgButton" id="imgButton">SKIP</div>
+            </div>
+        </div>
+
+    </div>
+
+
+
+
+    <script src="script.js"></script>
+</body>
+
+</html>
