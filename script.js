@@ -41,9 +41,6 @@ let previousCaptcha = null
 const bali = new Image()
 bali.src = 'img/bali.png'
 
-const nawrocki = new Image()
-nawrocki.src = 'img/nawrocki.jpg'
-
 const gdziewaldo = new Image()
 gdziewaldo.src = 'img/gdziewaldo.jpeg'
 
@@ -62,12 +59,6 @@ const captchas = [
 		txt2: 'Furasa',
 		img: bali,
 		correct: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
-	},
-	{
-		txt1: 'Zaznacz wszystkie kwadraty na których widzisz',
-		txt2: 'Cwela',
-		img: nawrocki,
-		correct: [1, 2, 5, 6, 8, 9, 10, 12, 13, 14, 15],
 	},
 	{
 		txt1: 'Znajdź',
