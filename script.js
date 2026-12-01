@@ -53,6 +53,9 @@ czajka.src = 'img/czajka.jpg'
 const cword = new Image()
 cword.src = 'img/c-word.png'
 
+const pedal = new Image()
+pedal.src = 'img/cwel.jpeg'
+
 const captchas = [
 	{
 		txt1: 'Zaznacz wszystkie kwadraty na których widzisz',
@@ -82,6 +85,12 @@ const captchas = [
 		txt1: 'Zaznacz wszystkie kwadraty na których widzisz',
 		txt2: 'CWELA',
 		img: cword,
+		correct: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+	},
+	{
+		txt1: 'Zaznacz wszystkie kwadraty na których widzisz',
+		txt2: 'CWELA',
+		img: pedal,
 		correct: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
 	},
 ]
